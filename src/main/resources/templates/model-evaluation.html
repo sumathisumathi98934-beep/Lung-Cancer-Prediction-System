@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Evaluation - Lung Cancer Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #172554;
+        }
+
+        .page-title {
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .metric-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-top: 25px;
+        }
+
+        .disclaimer {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .matrix-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .matrix-card h5 {
+            color: #172554;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            text-align: center;
+            border-collapse: separate;
+            border-spacing: 5px;
+        }
+
+        .matrix-table th {
+            font-size: 13px;
+            padding: 8px 3px;
+            color: #334155;
+        }
+
+        .matrix-table td {
+            padding: 16px 8px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            min-width: 55px;
+        }
+
+        .correct {
+            background: #bbf7d0;
+            color: #14532d;
+        }
+
+        .incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .matrix-note {
+            font-size: 13px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .legend-box {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .legend {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .evaluation-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">
+            Lung Cancer Prediction System
+        </a>
+
+        <a href="/dashboard" class="btn btn-light btn-sm">
+            Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="container py-5">
+
+    <h2 class="page-title text-center mb-2">
+        Machine Learning Model Evaluation
+    </h2>
+
+    <p class="text-center text-muted">
+        Performance comparison of four classification algorithms
+    </p>
+
+    <!-- Accuracy Cards -->
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <h5>Random Forest</h5>
+                <div class="metric-value">96.71%</div>
+                <p class="text-muted mb-0">Accuracy</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <h5>Decision Tree</h5>
+                <div class="metric-value">94.74%</div>
+                <p class="text-muted mb-0">Accuracy</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <h5>Logistic Regression</h5>
+                <div class="metric-value">96.05%</div>
+                <p class="text-muted mb-0">Accuracy</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <h5>SVM</h5>
+                <div class="metric-value">94.74%</div>
+                <p class="text-muted mb-0">Accuracy</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Performance Comparison -->
+
+    <div class="section-card">
+
+        <h4 class="mb-3">Algorithm Performance Comparison</h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Random Forest</td>
+                        <td>96.71%</td>
+                        <td>96.78%</td>
+                        <td>96.71%</td>
+                        <td>96.72%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Decision Tree</td>
+                        <td>94.74%</td>
+                        <td>95.21%</td>
+                        <td>94.74%</td>
+                        <td>94.76%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Logistic Regression</td>
+                        <td>96.05%</td>
+                        <td>96.08%</td>
+                        <td>96.05%</td>
+                        <td>96.05%</td>
+                    </tr>
+
+                    <tr>
+                        <td>SVM</td>
+                        <td>94.74%</td>
+                        <td>94.74%</td>
+                        <td>94.74%</td>
+                        <td>94.69%</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    <!-- Confusion Matrices -->
+
+    <div class="section-card">
+
+        <h4 class="mb-2">Confusion Matrix Visualization</h4>
+
+        <p class="text-muted">
+            Confusion matrices show the actual and predicted classifications
+            for Low, Medium, and High categories.
+        </p>
+
+        <div class="legend">
+            <span class="legend-box correct"></span> Correct Predictions
+
+            &nbsp;&nbsp;
+
+            <span class="legend-box incorrect"></span> Incorrect Predictions
+        </div>
+
+        <div class="row g-4 mt-2">
+
+            <!-- Random Forest -->
+
+            <div class="col-lg-6">
+
+                <div class="matrix-card">
+
+                    <h5>Random Forest</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="matrix-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Actual / Predicted</th>
+                                    <th>Low</th>
+                                    <th>Medium</th>
+                                    <th>High</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <th>Low</th>
+                                    <td class="correct">45</td>
+                                    <td class="incorrect">1</td>
+                                    <td class="incorrect">1</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Medium</th>
+                                    <td class="incorrect">0</td>
+                                    <td class="correct">50</td>
+                                    <td class="incorrect">2</td>
+                                </tr>
+
+                                <tr>
+                                    <th>High</th>
+                                    <td class="incorrect">0</td>
+                                    <td class="incorrect">1</td>
+                                    <td class="correct">52</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="matrix-note">
+                        Correct predictions: 147 / 152
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Decision Tree -->
+
+            <div class="col-lg-6">
+
+                <div class="matrix-card">
+
+                    <h5>Decision Tree</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="matrix-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Actual / Predicted</th>
+                                    <th>Low</th>
+                                    <th>Medium</th>
+                                    <th>High</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <th>Low</th>
+                                    <td class="correct">46</td>
+                                    <td class="incorrect">0</td>
+                                    <td class="incorrect">1</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Medium</th>
+                                    <td class="incorrect">0</td>
+                                    <td class="correct">46</td>
+                                    <td class="incorrect">6</td>
+                                </tr>
+
+                                <tr>
+                                    <th>High</th>
+                                    <td class="incorrect">1</td>
+                                    <td class="incorrect">0</td>
+                                    <td class="correct">52</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="matrix-note">
+                        Correct predictions: 144 / 152
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Logistic Regression -->
+
+            <div class="col-lg-6">
+
+                <div class="matrix-card">
+
+                    <h5>Logistic Regression</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="matrix-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Actual / Predicted</th>
+                                    <th>Low</th>
+                                    <th>Medium</th>
+                                    <th>High</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <th>Low</th>
+                                    <td class="correct">45</td>
+                                    <td class="incorrect">1</td>
+                                    <td class="incorrect">1</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Medium</th>
+                                    <td class="incorrect">1</td>
+                                    <td class="correct">49</td>
+                                    <td class="incorrect">2</td>
+                                </tr>
+
+                                <tr>
+                                    <th>High</th>
+                                    <td class="incorrect">0</td>
+                                    <td class="incorrect">1</td>
+                                    <td class="correct">52</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="matrix-note">
+                        Correct predictions: 146 / 152
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SVM -->
+
+            <div class="col-lg-6">
+
+                <div class="matrix-card">
+
+                    <h5>Support Vector Machine (SVM)</h5>
+
+                    <div class="table-responsive">
+
+                        <table class="matrix-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Actual / Predicted</th>
+                                    <th>Low</th>
+                                    <th>Medium</th>
+                                    <th>High</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <th>Low</th>
+                                    <td class="correct">44</td>
+                                    <td class="incorrect">3</td>
+                                    <td class="incorrect">0</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Medium</th>
+                                    <td class="incorrect">2</td>
+                                    <td class="correct">47</td>
+                                    <td class="incorrect">3</td>
+                                </tr>
+
+                                <tr>
+                                    <th>High</th>
+                                    <td class="incorrect">0</td>
+                                    <td class="incorrect">0</td>
+                                    <td class="correct">53</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="matrix-note">
+                        Correct predictions: 144 / 152
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="evaluation-note">
+
+            <strong>How to read the confusion matrix:</strong>
+
+            <ul class="mb-0 mt-2">
+                <li>Rows represent actual classes.</li>
+                <li>Columns represent predicted classes.</li>
+                <li>Diagonal values represent correct predictions.</li>
+                <li>Values outside the diagonal represent incorrect predictions.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Evaluation Summary -->
+
+    <div class="section-card">
+
+        <h4>Evaluation Summary</h4>
+
+        <p>
+            Four machine learning algorithms were evaluated using
+            5-fold cross-validation on 152 unique feature combinations.
+        </p>
+
+        <p>
+            Random Forest achieved the highest observed accuracy of 96.71%
+            and was selected as the final model for this project.
+        </p>
+
+        <p>
+            Logistic Regression achieved 96.05% accuracy, while Decision
+            Tree and SVM each achieved 94.74%.
+        </p>
+
+        <p>
+            The Random Forest confusion matrix shows 147 correct
+            classifications out of 152 evaluated records.
+        </p>
+
+        <p class="text-muted small">
+            Note: These confusion matrices represent combined out-of-fold
+            predictions from 5-fold cross-validation, not predictions
+            from a separate independent test dataset.
+        </p>
+
+    </div>
+
+    <!-- Disclaimer -->
+
+    <div class="disclaimer">
+
+        <strong>Disclaimer:</strong>
+
+        This is an educational machine learning project. Its predictions
+        represent categories learned from the selected dataset and must
+        not be used for medical diagnosis or treatment decisions.
+
+        The evaluation scores are dataset-specific and do not establish
+        real-world clinical accuracy.
+
+    </div>
+
+</div>
+
+</body>
+</html>
